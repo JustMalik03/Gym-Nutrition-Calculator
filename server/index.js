@@ -1,36 +1,10 @@
-import express from "express";
 import "dotenv/config.js";
-import cors from "cors";
-import router from "../routes/api.js";
 import mongoose from "mongoose";
-import path from "path";
+import app from "./app.js";
 
-const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(
-  cors({
-    origin: ["http://localhost:5173", "https://fit-balancer.vercel.app"],
-  }),
-);
-app.use(express.json());
-
-// Uses router to call api requests
-app.use("/api", router);
-
-const startServer = async () => {
-  try {
-    // This establishes the global connection that Mongoose models use
-    await mongoose.connect(process.env.MONGODB_URI);
-    console.log("Connected to MongoDB via Mongoose");
-
-    app.listen(port, () => {
-      console.log(`API server running at http://localhost:${port}`);
-    });
-  } catch (error) {
-    console.error("Could not start server:", error);
-    process.exit(1);
-  }
-};
-
-startServer();
+await mongoose.connect(process.env.MONGODB_URI);
+app.listen(port, () => {
+  console.log(`API server running on port ${port}`);
+});
