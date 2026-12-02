@@ -4,6 +4,7 @@ import jsonwebtoken from "jsonwebtoken";
 import crypto from "crypto";
 import validator from "validator";
 import sendVerificationEmail from "../utils/sendVerificationEmail.js";
+import { v2 as cloudinary } from "cloudinary";
 
 const createToken = (id) => {
   const jwtSecret = process.env.JWT_SECRET;
@@ -163,7 +164,7 @@ const updateProfile = async (req, res) => {
     if(noChanges){
       res.status(200).json({ message: "No changes were made", updatedUser });
     } else {
-      res.status(200).json({ message: "Profile updated successfully", updatedUser });
+      res.status(200).json({ message: "Profile updated successfully", bio: updatedUser.bio, username: updatedUser.username });
     }
 
   } catch (err) {
@@ -215,19 +216,31 @@ const updateProfileImage = async (req, res) => {
       return res.status(400).json({ message: "No file found" });
     }
 
-    const imagePath = `/uploads/${req.file.filename}`;
+    const user = await User.findById(req.params.userId);
+    if(!user) return res.status(404).json({message: "User does not exist"});
 
-    const updatedUser = await User.findOneAndUpdate(
-      { _id: req.params.userId },
-      { avatarURL: imagePath },
-      { returnDocument: "after" },
-    );
+    if(user.avatarPublicId){
+      await cloudinary.uploader.destroy(user.avatarPublicId);
+    }
+
+    const base64 = Buffer.from(req.file.buffer).toString("base64");
+    const dataURI = `data:${req.file.mimetype};base64,${base64}`;
+
+    const result = await cloudinary.uploader.upload(dataURI, {
+      folder: "avatars",
+      transformation: [{ width: 300, height: 300, crop: 'fill', gravity: 'face' }],
+    })
+
+    user.avatarURL = result.secure_url;
+    user.avatarPublicId = result.public_id;
+
+    await user.save();
 
     res.status(200).json({
-      message: "Profile successfully updated",
-      user: updatedUser,
-      filePath: imagePath,
-    });
+      message: "Avatar uploaded successfully",
+      avatarURL: user.avatarURL
+    })
+
   } catch (err) {
     res.status(500).json({ message: "Server error", error: err.message });
   }

@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema(
     isVerified: { type: Boolean, default: false },
     bio: {type: String, default: ""},
     avatarURL: {type: String, default: "/images/default-avatar-icon-of-social-media-user-vector.jpg"},
+    avatarPublicId: {type: String, default: ""},
 
     // the plans pinned to the dashboard (one of each, or null when nothing is pinned)
     pinnedGymPlan: { type: mongoose.Schema.Types.ObjectId, ref: "GymPlan", default: null },

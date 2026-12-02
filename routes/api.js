@@ -1,10 +1,9 @@
 import express from "express";
 import { MongoClient } from "mongodb";
 import User from "../models/user.js";
-import multer from "multer";
-import path from "path";
 import "dotenv/config.js";
 import requireAuth from "../middleware/requireAuth.js";
+import { upload } from "../middleware/upload.js";
 import {
   registerUser,
   loginUser,
@@ -23,40 +22,6 @@ import { createCombinedPlan, getCombinedPlan, getMyCombinedPlans, togglePinCombi
 import { requestReset, resetPassword } from "../middleware/authController.js";
 
 const router = express.Router();
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "./public/uploads/");
-  },
-  filename: (req, file, cb) => {
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    cb(
-      null,
-      file.fieldname + "-" + uniqueSuffix + path.extname(file.originalname),
-    );
-  },
-});
-
-const fileFilter = (req, file, cb) => {
-  const allowedTypes = ["image/png", "image/jpeg", "image/jpg"];
-
-  const mimeType = allowedTypes.includes(file.mimetype);
-  if (mimeType) {
-    return cb(null, true);
-  } else {
-    return cb(
-      new Error(
-        "Incorrect file type. Only jpeg, png, and jpg formats are allowed.",
-      ),
-    );
-  }
-};
-
-const upload = multer({
-  storage: storage,
-  limits: {fileSize: 5 * 1024 * 1024},
-  fileFilter: fileFilter
-});
 
 //Test for server status at this url
 //The initial await client..... to the response status is AI generated code

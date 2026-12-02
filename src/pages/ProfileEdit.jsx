@@ -76,7 +76,7 @@ function ProfileEdit() {
       const data = await res.json();
 
       if (res.ok) {
-        updateUser({ ...user, avatarURL: data.filePath });
+        updateUser({ ...user, avatarURL: data.avatarURL });
         console.log("Upload successful!");
       } else {
         showError(
@@ -101,7 +101,7 @@ function ProfileEdit() {
       const result = await res.json();
 
       if (res.ok) {
-        updateUser({ ...user, username: result.updatedUser.username, bio: result.updatedUser.bio });
+        updateUser({ ...user, username: result.username, bio: result.bio });
         setAlertType("success");
         showMessage(result.message || "Profile updated successfully");
       } else {
