@@ -16,8 +16,10 @@ import {
   updateEmail,
   sendEmail,
 } from "../middleware/userController.js";
-import { createGymPlan, getGymPlan, getMyGymPlans } from "../middleware/gymPlanController.js";
-import { createNutritionPlan, getNutritionPlan, getMyNutritionPlans } from "../middleware/nutritionPlanController.js";
+import { createGymPlan, getGymPlan, getMyGymPlans, togglePinGymPlan, deleteGymPlan } from "../middleware/gymPlanController.js";
+import { createNutritionPlan, getNutritionPlan, getMyNutritionPlans, togglePinNutritionPlan, deleteNutritionPlan } from "../middleware/nutritionPlanController.js";
+import { getDashboard } from "../middleware/dashboardController.js";
+import { createCombinedPlan, getCombinedPlan, getMyCombinedPlans, togglePinCombinedPlan, deleteCombinedPlan } from "../middleware/combinedPlanController.js";
 import { requestReset, resetPassword } from "../middleware/authController.js";
 
 const router = express.Router();
@@ -121,6 +123,30 @@ router.post("/nutrition-plan", requireAuth, createNutritionPlan);
 router.get("/nutrition-plan/:id", requireAuth, getNutritionPlan);
 
 router.get("/nutrition-plan", requireAuth, getMyNutritionPlans);
+
+// Pin a plan to the dashboard (or unpin it if it's already pinned)
+router.put("/gym-plan/:id/pin", requireAuth, togglePinGymPlan);
+
+router.put("/nutrition-plan/:id/pin", requireAuth, togglePinNutritionPlan);
+
+// Combined plans (one gym plan + one nutrition plan, adjusted to work together)
+router.post("/combined-plan", requireAuth, createCombinedPlan);
+
+router.get("/combined-plan/:id", requireAuth, getCombinedPlan);
+
+router.get("/combined-plan", requireAuth, getMyCombinedPlans);
+
+router.put("/combined-plan/:id/pin", requireAuth, togglePinCombinedPlan);
+
+// delete a plan (only your own - the controllers check that)
+router.delete("/gym-plan/:id", requireAuth, deleteGymPlan);
+
+router.delete("/nutrition-plan/:id", requireAuth, deleteNutritionPlan);
+
+router.delete("/combined-plan/:id", requireAuth, deleteCombinedPlan);
+
+// The pinned plans shown on the dashboard
+router.get("/dashboard", requireAuth, getDashboard);
 
 
 export default router;

@@ -1,0 +1,57 @@
+
+.dashboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+.dashboard-card {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.15) 0 2px 8px;
+    padding: 1.25rem;
+}
+
+.dashboard-card h2 {
+    color: #214f4b;
+    margin: 0 0 0.5rem;
+}
+
+.dashboard-card p {
+    text-align: left;
+    margin: 0.5rem 0;
+}
+
+.dashboard-meta {
+    font-weight: 600;
+}
+
+.dashboard-list {
+    padding-left: 1.25rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.dashboard-list li {
+    margin: 0.25rem 0;
+}
+
+.dashboard-button {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    background-color: #214f4b;
+    color: white;
+    text-decoration: none;
+}
+
+.dashboard-button:hover {
+    opacity: 0.9;
+}

@@ -10,6 +10,7 @@ function AiNutritionPlan() {
     const { authFetch } = useAuth();
     const [nutritionPlan, setNutritionPlan] = useState(null);
     const [error, setError] = useState("");
+    const [isPinned, setIsPinned] = useState(false);
 
     useEffect(() => {
         const loadPlan = async () => {
@@ -19,6 +20,7 @@ function AiNutritionPlan() {
 
                 if (res.ok) {
                     setNutritionPlan(result);
+                    setIsPinned(result.isPinned);
                 } else {
                     setError(result.message || "Could not load your plan");
                 }
@@ -32,11 +34,33 @@ function AiNutritionPlan() {
 
     const plan = nutritionPlan ? nutritionPlan.plan : null;
 
+    // Pin this plan to the dashboard, or unpin it if it's already pinned
+    const togglePin = async () => {
+        try {
+            const res = await authFetch(`/api/nutrition-plan/${id}/pin`, { method: "PUT" });
+            const result = await res.json();
+
+            if (res.ok) {
+                setIsPinned(result.pinned);
+            } else {
+                setError(result.message || "Could not update the pin");
+            }
+        } catch {
+            setError("Could not connect to the server");
+        }
+    };
+
     return (
         <>
             <Header />
             <main className="home-content">
                 <h1>Your Nutrition Plan</h1>
+
+                {nutritionPlan && (
+                    <button className="ainutritionplan-pin" onClick={togglePin}>
+                        {isPinned ? "Unpin from dashboard" : "Pin to dashboard"}
+                    </button>
+                )}
 
                 {error && <p className="error-message">{error}</p>}
                 {!nutritionPlan && !error && <p>Loading...</p>}

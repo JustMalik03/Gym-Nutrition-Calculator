@@ -1,0 +1,27 @@
+/* ---- the "build the other plan too?" popup ---- */
+
+/* LoginPage.css turns every <form> into a centred white card with a shadow.
+   inside the popup that would be a card inside a card, so undo it */
+.companion-form {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.companion-text {
+    text-align: left;
+    color: #333;
+    margin: 0 0 0.5rem;
+}
+
+/* "Building your plan..." progress message */
+.companion-status {
+    text-align: left;
+    font-weight: 600;
+    color: #214f4b;
+    margin: 1rem 0 0;
+}

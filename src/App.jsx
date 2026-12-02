@@ -15,6 +15,8 @@ import ResetPassword from "./pages/ResetPassword";
 import NutritionPlan from "./pages/Gennutritionplan";
 import AiNutritionPlan from "./pages/Ainutritionplan";
 import ProfileSecurity from "./pages/ProfileSecurity";
+import CombinePlans from "./pages/CombinePlans";
+import AiCombinedPlan from "./pages/Aicombinedplan";
 
 
 //This file is for placing links to pages
@@ -42,6 +44,8 @@ function App(){
           <Route path="/myplans" element={<ProtectedRoute><MyPlans /></ProtectedRoute>}></Route>
           <Route path="/nutritionplan" element={<ProtectedRoute><NutritionPlan /></ProtectedRoute>}></Route>
           <Route path="/ainutritionplan/:id" element={<ProtectedRoute><AiNutritionPlan /></ProtectedRoute>}></Route>
+          <Route path="/combineplans" element={<ProtectedRoute><CombinePlans /></ProtectedRoute>}></Route>
+          <Route path="/aicombinedplan/:id" element={<ProtectedRoute><AiCombinedPlan /></ProtectedRoute>}></Route>
 
        </Routes>
         </main>

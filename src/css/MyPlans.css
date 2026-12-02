@@ -48,3 +48,66 @@
 .planbox {
     flex: 1;
 }
+
+/* ---- Pin buttons on the cards ---- */
+
+/* the clickable part of a card (opens the plan) */
+.myplans-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Pin / Unpin button at the bottom of each card */
+.myplans-pin {
+    margin-top: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+    border: 1px solid #214f4b;
+    border-radius: 5px;
+    background-color: white;
+    color: #214f4b;
+    cursor: pointer;
+}
+
+.myplans-pin:hover {
+    background-color: #214f4b;
+    color: white;
+}
+
+/* ---- Combined plans section (full width, under the other two) ---- */
+.combined-box {
+    margin-top: 2rem;
+}
+
+.combined-intro {
+    text-align: center;
+}
+
+/* pin + delete buttons side by side at the bottom of each card */
+.myplans-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+/* the pin button's spacing now comes from .myplans-actions */
+.myplans-actions .myplans-pin {
+    margin-top: 0;
+}
+
+/* delete button - red outline, fills red on hover */
+.myplans-delete {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+    border: 1px solid #c0392b;
+    border-radius: 5px;
+    background-color: white;
+    color: #c0392b;
+    cursor: pointer;
+}
+
+.myplans-delete:hover {
+    background-color: #c0392b;
+    color: white;
+}

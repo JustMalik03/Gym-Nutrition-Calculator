@@ -1,0 +1,129 @@
+
+.combine-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0.5rem auto 1rem;
+}
+
+
+.combine-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: #214f4b;
+}
+
+.combine-form label {
+    font-weight: 600;
+    text-align: left;
+    margin-top: 0.8rem;
+}
+
+.combine-form select {
+    padding: 0.5em;
+    font-size: 1rem;
+}
+
+.combine-form button {
+    margin-top: 1.2rem;
+    padding: 0.6em;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #07e15b;
+    color: white;
+    cursor: pointer;
+}
+
+.combine-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+.combined-pin {
+    display: block;
+    margin: 0 auto 1rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #214f4b;
+    color: white;
+    cursor: pointer;
+}
+
+.combined-pin:hover {
+    opacity: 0.9;
+}
+
+
+.combinedplan {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+.combinedplan p {
+    text-align: left;
+    margin: 0.5rem 0;
+}
+
+.combinedplan h2 {
+    color: #214f4b;
+    margin: 0 0 0.5rem;
+}
+
+.combinedplan-sources {
+    font-size: 0.95rem;
+}
+
+.combinedplan-summary {
+    font-size: 1.1rem;
+}
+
+
+.combinedplan-day {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.15) 0 2px 8px;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+}
+
+.combinedplan .combinedplan-calories {
+    margin-top: 1rem;
+}
+
+.combinedplan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+}
+
+.combinedplan-table th,
+.combinedplan-table td {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.combinedplan-table th {
+    background-color: #214f4b;
+    color: white;
+}
+
+.combinedplan-notes {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 0.25rem;
+}
+
+.combinedplan-list {
+    padding-left: 1.5rem;
+}
+
+.combinedplan-list li {
+    margin: 0.4rem 0;
+}
