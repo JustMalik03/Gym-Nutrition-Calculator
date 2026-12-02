@@ -23,7 +23,7 @@ function ResetPassword() {
     data.id = id;
     data.token = token;
     try {
-      const res = await fetch(`${API_URL}/api/reset`, {
+      const res = await fetch(`/api/reset`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

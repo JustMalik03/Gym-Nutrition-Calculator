@@ -30,7 +30,6 @@ function ProfileSecurity() {
   const validVerifyPassword = useRef(false);
 
   const email = user.email;
-   const API_URL = import.meta.env.VITE_API_URL;
 
   const showMessage = (message) => {
     setMessage(message);
@@ -46,7 +45,7 @@ function ProfileSecurity() {
 
   const handleUpdatePassword = async () => {
     try {
-      const res = await fetch(`${API_URL}/api/update-password`, {
+      const res = await fetch(`/api/update-password`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -104,7 +103,7 @@ function ProfileSecurity() {
   const handleUpdateEmail = async () => {
     const userId = user.userId;
     try {
-      const res = await fetch(`${API_URL}/api/update-email`, {
+      const res = await fetch(`/api/update-email`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -133,7 +132,7 @@ function ProfileSecurity() {
 
   const handleSendEmail = async () => {
     try {
-      const res = await fetch(`${API_URL}/api/send-email`, {
+      const res = await fetch(`/api/send-email`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

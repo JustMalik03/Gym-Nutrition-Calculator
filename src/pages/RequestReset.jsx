@@ -13,11 +13,10 @@ function RequestReset() {
   } = useForm();
 
   const [success, setSuccess] = useState(false);
-  const API_URL = import.meta.env.VITE_API_URL;
-
+  
   const onSubmit = async (data) => {
     try {
-      const res = await fetch(`${API_URL}/api/requestReset`, {
+      const res = await fetch(`/api/requestReset`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
