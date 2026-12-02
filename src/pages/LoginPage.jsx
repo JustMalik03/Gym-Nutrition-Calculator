@@ -18,8 +18,6 @@ function LoginPage() {
   // Handle form submission
   const { login } = useAuth();
   const navigate = useNavigate();
-  
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const [errorMessage, setErrorMessage] = useState("");
   const [open, setOpen] = useState(false);
@@ -36,7 +34,7 @@ function LoginPage() {
 
   const onSubmit = async (data) => {
     try {
-      const res = await fetch(`${API_URL}/api/login`, {
+      const res = await fetch(`/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
