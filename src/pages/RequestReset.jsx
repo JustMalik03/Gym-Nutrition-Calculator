@@ -13,10 +13,11 @@ function RequestReset() {
   } = useForm();
 
   const [success, setSuccess] = useState(false);
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const onSubmit = async (data) => {
     try {
-      const res = await fetch("/api/requestReset", {
+      const res = await fetch(`${API_URL}/api/requestReset`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -77,10 +78,13 @@ function RequestReset() {
       ) : (
         <div className="form-container">
           <div id="check-container">
-            <IoMdCheckmarkCircleOutline class="check-icon" size="5em"/>
+            <IoMdCheckmarkCircleOutline class="check-icon" size="5em" />
           </div>
           <div id="success-info">
-            <p>A reset link has successfully been sent to the requested email. Follow the instructions to reset your password</p>
+            <p>
+              A reset link has successfully been sent to the requested email.
+              Follow the instructions to reset your password
+            </p>
           </div>
         </div>
       )}

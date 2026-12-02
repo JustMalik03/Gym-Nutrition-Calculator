@@ -18,6 +18,8 @@ function LoginPage() {
   // Handle form submission
   const { login } = useAuth();
   const navigate = useNavigate();
+  
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const [errorMessage, setErrorMessage] = useState("");
   const [open, setOpen] = useState(false);
@@ -34,7 +36,7 @@ function LoginPage() {
 
   const onSubmit = async (data) => {
     try {
-      const res = await fetch("/api/login", {
+      const res = await fetch(`${API_URL}/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -50,6 +52,7 @@ function LoginPage() {
         showError(result.message || "There was an issue attempting to log in");
       }
     } catch (error) {
+      console.log(error.message);
       showError("Something went wrong");
     }
   };

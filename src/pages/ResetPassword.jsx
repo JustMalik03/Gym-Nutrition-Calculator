@@ -14,6 +14,7 @@ function ResetPassword() {
 
   const [success, setSuccess] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const id = searchParams.get("id");
   const token = searchParams.get("token");
@@ -22,7 +23,7 @@ function ResetPassword() {
     data.id = id;
     data.token = token;
     try {
-      const res = await fetch("/api/reset", {
+      const res = await fetch(`${API_URL}/api/reset`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -103,7 +104,8 @@ function ResetPassword() {
           </div>
           <div id="success-info">
             <p>
-              Your password has been successfully updated, you can now close this page.
+              Your password has been successfully updated, you can now close
+              this page.
             </p>
           </div>
         </div>

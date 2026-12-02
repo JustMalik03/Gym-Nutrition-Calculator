@@ -162,7 +162,7 @@ const updateProfile = async (req, res) => {
     const updatedUser = await user.save();
 
     if(noChanges){
-      res.status(200).json({ message: "No changes were made", updatedUser });
+      res.status(200).json({ message: "No changes were made", bio: updatedUser.bio, username: updatedUser.username });
     } else {
       res.status(200).json({ message: "Profile updated successfully", bio: updatedUser.bio, username: updatedUser.username });
     }

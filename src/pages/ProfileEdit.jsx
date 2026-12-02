@@ -23,8 +23,9 @@ function ProfileEdit() {
   const [userBio, setUserBio] = useState(user.bio);
 
   const avatarRef = useRef(null);
-  
+
   const email = user.email;
+  const API_URL = import.meta.env.VITE_API_URL;
   const months = [
     "January",
     "Feburary",
@@ -68,7 +69,7 @@ function ProfileEdit() {
       return;
     }
     try {
-      const res = await fetch(`/api/profile-upload/${user.userId}`, {
+      const res = await fetch(`${API_URL}/api/profile-upload/${user.userId}`, {
         method: "POST",
         body: formData,
       });
@@ -90,7 +91,7 @@ function ProfileEdit() {
 
   const handleProfileChanges = async () => {
     try {
-      const res = await fetch("/api/update-profile", {
+      const res = await fetch(`${API_URL}/api/update-profile`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -115,11 +116,11 @@ function ProfileEdit() {
 
   const handleBioUpdate = (e) => {
     const profileBio = e.target.value;
-    if(profileBio.length > 500){
+    if (profileBio.length > 500) {
       return;
     }
     setUserBio(profileBio);
-  }
+  };
 
   const showMessage = (message) => {
     setMessage(message);
