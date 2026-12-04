@@ -9,12 +9,14 @@ import { FaChalkboard } from "react-icons/fa";
 function Header() {
   const { user, logout } = useAuth();
 
-    let navigate = useNavigate();
+  let navigate = useNavigate();
 
   return (
     <header className="home-header">
       <h1>
-        <a href="/" id="header-title">FitBalancer</a>
+        <a href="/" id="header-title">
+          FitBalancer
+        </a>
       </h1>
       <nav className="home-nav">
         {user ? (
@@ -27,32 +29,40 @@ function Header() {
               />
             </button>
             <div id="website-menu" popover="auto">
-              <button onClick={() => navigate("/profile/edit")} className="menu-btn">
-                <FaUser className="icon"/>
+              <button
+                onClick={() => navigate("/profile/edit")}
+                className="menu-btn"
+              >
+                <FaUser className="icon" />
                 Profile
-                </button>
+              </button>
               <button onClick={() => navigate("/myplans")} className="menu-btn">
-                <FaBook className="icon"/>
+                <FaBook className="icon" />
                 My Plans
               </button>
-              <button onClick={() => navigate("/dashboard")} className="menu-btn">
-                <FaChalkboard className="icon"/>
+              <button
+                onClick={() => navigate("/dashboard")}
+                className="menu-btn"
+              >
+                <FaChalkboard className="icon" />
                 Dashboard
               </button>
               <button onClick={logout} className="menu-btn signout-btn">
-                <FiLogOut className="icon"/>
+                <FiLogOut className="icon" />
                 Sign Out
               </button>
             </div>
           </>
         ) : (
           <>
-            <button onClick={() => navigate("/login")} id="login-btn">
-              Sign In
-            </button>
-            <button onClick={() => navigate("/signup")} id="signup-btn">
-              Sign Up
-            </button>
+            <div className="account-container">
+              <Link to="/login" id="login-link">
+                Sign In
+              </Link>
+              <button onClick={() => navigate("/signup")} id="signup-btn">
+                Sign Up
+              </button>
+            </div>
           </>
         )}
       </nav>

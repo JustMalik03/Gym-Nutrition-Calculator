@@ -174,8 +174,8 @@ function ProfileEdit() {
                       <FaCalendar className="icon" /> Joined {formatDate}
                     </p>
                     <p>
-                      <BsUpload className="icon" /> Max upload size 5MB (PNG,
-                      JPEG, JPG)
+                      <BsUpload className="icon" /> Max upload size 2MB (PNG,
+                      JPEG, JPG, WEBP)
                     </p>
                     {errMessage && (
                       <p className="error-message">{errMessage}</p>
