@@ -1,11 +1,10 @@
 .gymplan-page {
-    background-color: black;
+    background-color: aliceblue;
     min-height: 100vh;
-    color: white;
 }
 
 .gymplan-page h1 {
-    color: white;
+    color: var(--dark-slate-grey);
 }
 
 .gymplan-form {
@@ -13,6 +12,7 @@
     flex-direction: column;
     gap: 0.4rem;
     color: #214f4b;
+    align-items: center;
 }
 
 .gymplan-form label,
@@ -22,9 +22,14 @@
     margin: 0.8rem 0 0;
 }
 
+.gymplan-form input{
+    width: 20%;
+}
+
 .gymplan-form label:has(input[type="checkbox"]) {
     font-weight: normal;
     margin: 0;
+    color: var(--dark-slate-grey);
 }
 
 .gymplan-form input[type="checkbox"] {
@@ -41,7 +46,7 @@
     border: none;
     border-radius: 5px;
     background-color: #07e15b;
-    color: white;
+    color: var(--dark-slate-grey);
     cursor: pointer;
 }
 
@@ -50,6 +55,59 @@
     cursor: not-allowed;
 }
 
-#go-home{
-    color: white;
+.topHeaders{
+    margin-bottom: 60px;
+    align-items: center;
+    align-content: center;
+}
+
+.headerGym{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.headerHome{
+    text-align: center;
+}
+
+.weightInputs{
+    margin-top: 50px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 20px;
+}
+
+.methods{
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 20px;
+}
+
+.times{
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 20px;
+}
+
+.focus1234{
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 20px;
+}
+
+.focus5678{
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 20px;
 }

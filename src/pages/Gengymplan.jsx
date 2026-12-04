@@ -51,30 +51,32 @@ const onSubmit = async (data) => {
 
 
     return(
-        <>
-        <Header />
-        <main className="home-content gymplan-page">
-        <h1> GYM PLAN</h1>
-        {/* hidden once the popup opens, so the page and the popup don't both have inputs with the same ids */}
-        {!createdPlan && (
-        <form onSubmit={handleSubmit(onSubmit)} className="gymplan-form">
-        {/* all the questions live in the shared GymPlanFields component */}
-        <GymPlanFields register={register} errors={errors} />
+        <div className="page">
+            <Header />
+            <main className="home-content gymplan-page">
+                <container className="topHeaders">
+                    <h1 className="headerGym">GYM PLAN CREATOR</h1>
+                    <h3 className="headerHome"><Link to="/">Go Back</Link></h3>
+                </container>
+                {/* hidden once the popup opens, so the page and the popup don't both have inputs with the same ids */}
+                {!createdPlan && (
+                <form onSubmit={handleSubmit(onSubmit)} className="gymplan-form">
+                    {/* all the questions live in the shared GymPlanFields component */}
+                    <GymPlanFields register={register} errors={errors} />
 
-        {serverError && <span className="error-message">{serverError}</span>}
-        <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Generating your plan... (this can take up to a minute)" : "Submit"}
-        </button>
-        </form>
-        )}
-        <p id="go-home">Want to go home page? <Link to="/">Home</Link></p>
-        </main>
+                    {serverError && <span className="error-message">{serverError}</span>}
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Generating your plan... (this can take up to a minute)" : "Submit"}
+                    </button>
+                </form>
+                )}
+            </main>
 
-        {/* only shown once a plan has been created */}
-        {createdPlan && (
-            <CompanionPlanDialog firstType="gym" firstPlanId={createdPlan.id} firstAnswers={createdPlan.answers} />
-        )}
-        </>
+            {/* only shown once a plan has been created */}
+            {createdPlan && (
+                <CompanionPlanDialog firstType="gym" firstPlanId={createdPlan.id} firstAnswers={createdPlan.answers} />
+            )}
+        </div>
     );}
 
 export default GymPlan;
