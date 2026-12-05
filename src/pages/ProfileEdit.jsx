@@ -136,7 +136,7 @@ function ProfileEdit() {
     <>
       <Header />
       <div className="layout">
-        <ProfileSidebar />
+        <ProfileSidebar activeIndex={0}/>
         <main className="settings-main">
           <section className="settings-section">
             <div className="settings-inner">

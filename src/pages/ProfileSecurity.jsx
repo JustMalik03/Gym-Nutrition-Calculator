@@ -189,7 +189,7 @@ function ProfileSecurity() {
     <>
       <Header />
       <div className="layout">
-        <ProfileSidebar/>
+        <ProfileSidebar activeIndex={1}/>
         <main className="settings-main">
         <section className="settings-section">
           <div className="settings-inner">
