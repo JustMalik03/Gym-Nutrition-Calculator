@@ -13,17 +13,12 @@ const sendVerificationEmail = async (user) => {
         <a href='${clientURL}/verify-email?emailToken=${user.emailToken}'>Verify Your Email</a>`,
   };
 
-  await new Promise((resolve, reject) => {
-    transporter.sendMail(mailOptions, (err, info) => {
-      if (err) {
-        console.log(err);
-        reject(err);
-      } else {
-        console.log("Verification Email Sent!", info.response);
-        resolve(info);
-      }
-    });
-  });
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    console.log("Verification email sent:", info.response);
+  } catch (error) {
+    console.error("SMTP Error:", error);
+  }
 };
 
 export default sendVerificationEmail;
