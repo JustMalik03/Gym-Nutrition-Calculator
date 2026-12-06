@@ -51,7 +51,6 @@ function NutritionPlanFields({ register, errors }) {
             </select>
             {errors.diet && <span className="error-message">{errors.diet.message}</span>}
 
-            {/* "N/A" is the starting value - it's set in each form's defaultValues */}
             <label htmlFor="allergies">Allergy Restriction(s):</label>
             <input id="allergies" {...register("allergies")}/>
 

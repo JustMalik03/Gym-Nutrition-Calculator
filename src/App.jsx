@@ -17,6 +17,9 @@ import AiNutritionPlan from "./pages/Ainutritionplan";
 import ProfileSecurity from "./pages/ProfileSecurity";
 import CombinePlans from "./pages/CombinePlans";
 import AiCombinedPlan from "./pages/Aicombinedplan";
+import Blogs from "./pages/blogs";
+import BlogPost from "./pages/BlogPost";
+import BlogEditor from "./pages/BlogEditor";
 
 
 //This file is for placing links to pages
@@ -46,6 +49,10 @@ function App(){
           <Route path="/ainutritionplan/:id" element={<ProtectedRoute><AiNutritionPlan /></ProtectedRoute>}></Route>
           <Route path="/combineplans" element={<ProtectedRoute><CombinePlans /></ProtectedRoute>}></Route>
           <Route path="/aicombinedplan/:id" element={<ProtectedRoute><AiCombinedPlan /></ProtectedRoute>}></Route>
+          <Route path="/blogs" element={<ProtectedRoute><Blogs /></ProtectedRoute>}></Route>
+          <Route path="/blogs/new" element={<ProtectedRoute><BlogEditor /></ProtectedRoute>}></Route>
+          <Route path="/blogs/:id" element={<ProtectedRoute><BlogPost /></ProtectedRoute>}></Route>
+          <Route path="/blogs/:id/edit" element={<ProtectedRoute><BlogEditor /></ProtectedRoute>}></Route>
 
        </Routes>
         </main>

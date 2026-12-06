@@ -22,7 +22,6 @@ function GymPlan(){
 
 const { authFetch } = useAuth();
 const [serverError, setServerError] = useState("");
-// the plan that was just created ({ id, answers }) - when it's set, the popup opens
 const [createdPlan, setCreatedPlan] = useState(null);
 
 
@@ -58,7 +57,7 @@ const onSubmit = async (data) => {
         {/* hidden once the popup opens, so the page and the popup don't both have inputs with the same ids */}
         {!createdPlan && (
         <form onSubmit={handleSubmit(onSubmit)} className="gymplan-form">
-        {/* all the questions live in the shared GymPlanFields component */}
+
         <GymPlanFields register={register} errors={errors} />
 
         {serverError && <span className="error-message">{serverError}</span>}

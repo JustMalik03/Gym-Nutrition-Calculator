@@ -55,7 +55,7 @@ function CombinePlans() {
             const res = await authFetch("/api/combined-plan", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data), // { gymPlanId, nutritionPlanId }
+                body: JSON.stringify(data), 
             });
             const result = await res.json();
 
@@ -83,7 +83,6 @@ function CombinePlans() {
 
                 {loading && <p>Loading your plans...</p>}
 
-                {/* you need at least one of each kind before you can combine */}
                 {!loading && !hasBothKinds && (
                     <p className="combine-intro">
                         You need at least one gym plan and one nutrition plan first.{" "}
@@ -124,7 +123,6 @@ function CombinePlans() {
                     </form>
                 )}
 
-                {/* shown when the plans couldn't load at all */}
                 {!loading && serverError && !hasBothKinds && <p className="error-message">{serverError}</p>}
 
                 <p className="combine-intro"><Link to="/myplans">← Back to my plans</Link></p>

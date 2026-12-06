@@ -5,8 +5,8 @@ import "dotenv/config.js";
 
 const openai = new OpenAI();
 
-// ---- The shape the AI's combined plan will have ----
-// it reuses the pieces from the gym plan (exercises) and the nutrition plan (meals)
+// The shape the AI's combined plan will have 
+// It reuses the pieces from the gym plan (exercises) and the nutrition plan (meals)
 
 const ExerciseSchema = z.object({
   name: z.string(),
@@ -25,24 +25,24 @@ const MealSchema = z.object({
   notes: z.string(),
 });
 
-// one day = that day's workout + that day's meals
+
 const DaySchema = z.object({
-  day: z.string(),                     // "Monday"
-  focus: z.string(),                   // "Chest & Triceps" or "Rest day"
-  warmup: z.string(),                  // empty on rest days
-  exercises: z.array(ExerciseSchema),  // empty on rest days
+  day: z.string(),                     
+  focus: z.string(),                   
+  warmup: z.string(),                  
+  exercises: z.array(ExerciseSchema),  
   totalcalories: z.number(),
   meals: z.array(MealSchema),
 });
 
 const PlanSchema = z.object({
   summary: z.string(),
-  adjustments: z.array(z.string()),    // what was changed from the original plans, and why
+  adjustments: z.array(z.string()),    
   days: z.array(DaySchema),
   tips: z.array(z.string()),
 });
 
-// ---- Instructions for the AI ----
+
 const SYSTEM_PROMPT = `You are an experienced personal trainer and nutrition coach.
 You will receive a person's existing gym plan and nutrition plan, plus the answers they gave for each.
 Combine them into one weekly plan where the training and the eating support each other.
@@ -57,7 +57,7 @@ Combine them into one weekly plan where the training and the eating support each
 - If the two plans' goals conflict, choose a sensible combined goal.
 - In "adjustments", list each important change compared to the original plans and briefly explain why.`;
 
-// turns both plans into a message for the AI
+// Turns both plans into a message for the AI
 function describePlans(gymPlan, nutritionPlan) {
   return `Please combine my gym plan and my nutrition plan into one weekly plan.
 
@@ -74,7 +74,6 @@ My nutrition plan:
 ${JSON.stringify(nutritionPlan.plan)}`;
 }
 
-// sends both plans to GPT-5.6 Luna and returns the combined plan in PlanSchema's shape
 async function generateCombinedPlan(gymPlan, nutritionPlan) {
   const response = await openai.responses.parse({
     model: "gpt-5.6-luna",
@@ -89,7 +88,7 @@ async function generateCombinedPlan(gymPlan, nutritionPlan) {
     },
   });
 
-  // the AI declined, ran out of room, or the answer didn't match the shape
+  // The AI declined, ran out of room, or the answer didn't match the shape
   if (!response.output_parsed) {
     throw new Error("The AI could not create a combined plan");
   }

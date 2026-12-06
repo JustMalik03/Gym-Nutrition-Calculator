@@ -43,7 +43,8 @@ function Home() {
                         title="Community Blogs"
                         description="Read and share experiences with our fitness community through blogs."
                         imageUrl="/images/blog.jpg"
-                    />    
+                        link="/blogs"
+                    />
                 </section>
                 
             </main>

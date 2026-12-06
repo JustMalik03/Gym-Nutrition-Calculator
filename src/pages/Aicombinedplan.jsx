@@ -14,7 +14,7 @@ const GOAL_LABELS = {
 
 // shows one combined plan: what was adjusted, then each day's workout + meals
 function AiCombinedPlan() {
-    const { id } = useParams(); // the plan id from the URL /aicombinedplan/:id
+    const { id } = useParams(); 
     const { authFetch } = useAuth();
     const [combinedPlan, setCombinedPlan] = useState(null);
     const [error, setError] = useState("");
@@ -70,16 +70,16 @@ function AiCombinedPlan() {
 
                 {combinedPlan && (
                     <button className="combined-pin" onClick={togglePin}>
-                        {isPinned ? "Unpin from dashboard" : "Pin to dashboard"}
+                        {isPinned ? "Unpin from dashboard" : " Pin to dashboard"}
                     </button>
                 )}
 
                 {error && <p className="error-message">{error}</p>}
                 {!combinedPlan && !error && <p>Loading...</p>}
 
+                {/* AI Gen */}
                 {plan && (
                     <div className="combinedplan">
-                        {/* links back to the two plans this was built from (null if that plan was deleted) */}
                         <p className="combinedplan-sources">
                             Built from:{" "}
                             {gymPlan ? (
@@ -97,7 +97,8 @@ function AiCombinedPlan() {
 
                         <p className="combinedplan-summary">{plan.summary}</p>
 
-                        {/* what the AI changed from the original plans, and why */}
+                        {/*End of AI Gen*/}
+
                         <section className="combinedplan-day">
                             <h2>What we adjusted</h2>
                             <ul className="combinedplan-list">
@@ -107,12 +108,10 @@ function AiCombinedPlan() {
                             </ul>
                         </section>
 
-                        {/* one card per day: that day's workout, then that day's meals */}
                         {plan.days.map((day) => (
                             <section className="combinedplan-day" key={day.day}>
                                 <h2>{day.day}: {day.focus}</h2>
 
-                                {/* rest days have no exercises */}
                                 {day.exercises.length > 0 ? (
                                     <>
                                         <p><strong>Warm-up:</strong> {day.warmup}</p>

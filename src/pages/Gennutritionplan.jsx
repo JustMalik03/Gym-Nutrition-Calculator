@@ -23,7 +23,6 @@ function NutritionPlan(){
 
 const { authFetch } = useAuth();
 const [serverError, setServerError] = useState("");
-// the plan that was just created ({ id, answers }) - when it's set, the popup opens
 const [createdPlan, setCreatedPlan] = useState(null);
 
 
@@ -56,10 +55,9 @@ const onSubmit = async (data) => {
         <Header />
         <main className="home-content nutritionplan-page">
         <h1>NUTRITION PLAN</h1>
-        {/* hidden once the popup opens, so the page and the popup don't both have inputs with the same ids */}
         {!createdPlan && (
         <form onSubmit={handleSubmit(onSubmit)} className="nutritionplan-form">
-            {/* all the questions live in the shared NutritionPlanFields component */}
+
             <NutritionPlanFields register={register} errors={errors} />
 
             {serverError && <span className="error-message">{serverError}</span>}
@@ -71,7 +69,6 @@ const onSubmit = async (data) => {
         <p id="go-home">Want to go home page? <Link to="/">Home</Link></p>
         </main>
 
-        {/* only shown once a plan has been created */}
         {createdPlan && (
             <CompanionPlanDialog firstType="nutrition" firstPlanId={createdPlan.id} firstAnswers={createdPlan.answers} />
         )}

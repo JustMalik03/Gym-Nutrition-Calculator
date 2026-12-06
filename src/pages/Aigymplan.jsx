@@ -6,7 +6,7 @@ import "../css/AiGymPlan.css";
 
 
 function AiGymPlan() {
-    const { id } = useParams(); // the plan id from the URL /aiplan/:id
+    const { id } = useParams(); 
     const { authFetch } = useAuth();
     const [gymPlan, setGymPlan] = useState(null);
     const [error, setError] = useState("");
@@ -35,7 +35,7 @@ function AiGymPlan() {
 
     const plan = gymPlan ? gymPlan.plan : null;
 
-    // Pin this plan to the dashboard, or unpin it if it's already pinned
+    // pin this plan to the dashboard, or unpin it if it's already pinned
     const togglePin = async () => {
         try {
             const res = await authFetch(`/api/gym-plan/${id}/pin`, { method: "PUT" });
@@ -59,7 +59,7 @@ function AiGymPlan() {
 
                 {gymPlan && (
                     <button className="aigymplan-pin" onClick={togglePin}>
-                        {isPinned ? "Unpin from dashboard" : "Pin to dashboard"}
+                        {isPinned ? "Unpin from dashboard" : "📌 Pin to dashboard"}
                     </button>
                 )}
 

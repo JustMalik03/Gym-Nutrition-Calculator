@@ -5,6 +5,7 @@ import { FiLogOut } from "react-icons/fi";
 import { FaUser } from "react-icons/fa";
 import { FaBook } from "react-icons/fa";
 import { FaChalkboard } from "react-icons/fa";
+import { FaComments } from "react-icons/fa";
 
 function Header() {
   const { user, logout } = useAuth();
@@ -38,6 +39,10 @@ function Header() {
               <button onClick={() => navigate("/dashboard")} className="menu-btn">
                 <FaChalkboard className="icon"/>
                 Dashboard
+              </button>
+              <button onClick={() => navigate("/blogs")} className="menu-btn">
+                <FaComments className="icon"/>
+                Community Blogs
               </button>
               <button onClick={logout} className="menu-btn signout-btn">
                 <FiLogOut className="icon"/>

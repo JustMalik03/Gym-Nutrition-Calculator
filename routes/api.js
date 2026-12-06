@@ -20,6 +20,7 @@ import { createNutritionPlan, getNutritionPlan, getMyNutritionPlans, togglePinNu
 import { getDashboard } from "../middleware/dashboardController.js";
 import { createCombinedPlan, getCombinedPlan, getMyCombinedPlans, togglePinCombinedPlan, deleteCombinedPlan } from "../middleware/combinedPlanController.js";
 import { requestReset, resetPassword } from "../middleware/authController.js";
+import { getBlogPosts, getBlogPost, createBlogPost, updateBlogPost, deleteBlogPost } from "../middleware/blogController.js";
 
 const router = express.Router();
 
@@ -112,6 +113,17 @@ router.delete("/combined-plan/:id", requireAuth, deleteCombinedPlan);
 
 // The pinned plans shown on the dashboard
 router.get("/dashboard", requireAuth, getDashboard);
+
+// community blogs - any logged-in user can read them, only the author can edit or delete
+router.get("/blogs", requireAuth, getBlogPosts);
+
+router.get("/blogs/:id", requireAuth, getBlogPost);
+
+router.post("/blogs", requireAuth, createBlogPost);
+
+router.put("/blogs/:id", requireAuth, updateBlogPost);
+
+router.delete("/blogs/:id", requireAuth, deleteBlogPost);
 
 
 export default router;
