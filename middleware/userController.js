@@ -298,7 +298,7 @@ const sendEmail = async (req, res) => {
 
     sendVerificationEmail(user);
 
-    res.status(200).json({ message: "Email has been sent successfully" });
+    res.status(200).json({ message: "Verification email has been sent successfully" });
   } catch (error) {
     res.status(500).json({ message: "Server error", error: error.message });
   }

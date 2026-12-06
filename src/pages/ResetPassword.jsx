@@ -99,10 +99,10 @@ function ResetPassword() {
         </form>
       ) : (
         <div className="form-container">
-          <div id="check-container">
+          <div className="check-container">
             <IoMdCheckmarkCircleOutline class="check-icon" size="5em" />
           </div>
-          <div id="success-info">
+          <div className="success-info">
             <p>
               Your password has been successfully updated, you can now close
               this page.

@@ -1,6 +1,6 @@
 import createMailTransporter from "./createMailTransporter.js";
 
-const sendResetEmail = (user, token) => {
+const sendResetEmail = async (user, token) => {
   const transporter = createMailTransporter();
 
   const clientURL = process.env.CLIENT_URL || "http://localhost:5173";
@@ -17,13 +17,17 @@ const sendResetEmail = (user, token) => {
       If you did not request this, please ignore this email and your password will remain unchanged.\n`,
   };
 
-  transporter.sendMail(mailOptions, (err, info) => {
+  await new Promise((resolve, reject) => {
+    transporter.sendMail(mailOptions, (err, info) => {
     if (err) {
       console.log(err);
+      reject(err);
     } else {
       console.log("Reset Password Email Sent!", info.response);
+      resolve(info);
     }
   });
+  })
 };
 
 export default sendResetEmail;
