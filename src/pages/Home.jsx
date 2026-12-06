@@ -38,6 +38,7 @@ function Home() {
                         title="Track Progress"
                         description="Monitor your fitness journey and track your progress over time."
                         imageUrl="/images/progress.jpg"
+                        link="/dashboard"
                     />
                     <PlanCard
                         title="Community Blogs"
