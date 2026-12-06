@@ -1,9 +1,11 @@
 import createMailTransporter from "./createMailTransporter.js";
 
-const sendResetEmail = (user, token) => {
+const sendResetEmail = async (user, token) => {
   const transporter = createMailTransporter();
 
-  const resetURL = `${process.env.CLIENT_URL}/passwords/resetpassword?id=${user._id}&token=${token}`;
+  const clientURL = process.env.CLIENT_URL || "http://localhost:5173";
+
+  const resetURL = `${clientURL}/passwords/resetpassword?id=${user._id}&token=${token}`;
 
   const mailOptions = {
     from: '"Gym Nutrition Calculator" <gymnutrition01@gmail.com>',
@@ -15,13 +17,12 @@ const sendResetEmail = (user, token) => {
       If you did not request this, please ignore this email and your password will remain unchanged.\n`,
   };
 
-  transporter.sendMail(mailOptions, (err, info) => {
-    if (err) {
-      console.log(err);
-    } else {
-      console.log("Reset Password Email Sent!", info.response);
-    }
-  });
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    console.log("Reset email sent:", info.response);
+  } catch (error) {
+    console.error("SMTP Error:", error);
+  }
 };
 
 export default sendResetEmail;

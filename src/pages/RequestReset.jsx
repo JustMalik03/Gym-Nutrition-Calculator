@@ -76,10 +76,10 @@ function RequestReset() {
         </form>
       ) : (
         <div className="form-container">
-          <div id="check-container">
+          <div className="check-container">
             <IoMdCheckmarkCircleOutline class="check-icon" size="5em" />
           </div>
-          <div id="success-info">
+          <div className="success-info">
             <p>
               A reset link has successfully been sent to the requested email.
               Follow the instructions to reset your password

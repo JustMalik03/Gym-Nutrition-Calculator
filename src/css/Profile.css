@@ -134,14 +134,14 @@
   padding: 0.65em;
   transition: 0.2s all ease;
   overflow: hidden;
-}
-
-.warning-btn:hover {
-  cursor: pointer;
+  &:hover {
+    cursor: pointer;
   background-color: oklch(from var(--warning-color) calc(l * 0.9) c calc(h * 0.85));
   color: oklch(from var(--warning-color) calc(l * 0.15) c calc(h * 0.85));
   transition: 0.2s all ease;
+  }
 }
+
 
 .avatar-image-container {
   position: relative;

@@ -51,28 +51,29 @@ const onSubmit = async (data) => {
 
 
     return(
-        <>
-        <Header />
-        <main className="home-content nutritionplan-page">
-        <h1>NUTRITION PLAN</h1>
-        {!createdPlan && (
-        <form onSubmit={handleSubmit(onSubmit)} className="nutritionplan-form">
+        <div className="page">
+            <Header />
+            <main className="home-content nutritionplan-page">
+                <container className="topHeaders">
+                    <h1 className="headerNutrition">NUTRITION PLAN CREATOR</h1>
+                    <h3 className="headerHome"><Link to="/">Go Back</Link></h3>
+                </container>
+                {!createdPlan && (
+                <form onSubmit={handleSubmit(onSubmit)} className="nutritionplan-form">
+                    <NutritionPlanFields register={register} errors={errors} />
 
-            <NutritionPlanFields register={register} errors={errors} />
+                    {serverError && <span className="error-message">{serverError}</span>}
+                    <button type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Generating your plan... (this can take up to a minute)" : "Submit"}
+                    </button>
+                </form>
+                )}
+            </main>
 
-            {serverError && <span className="error-message">{serverError}</span>}
-            <button type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Generating your plan... (this can take up to a minute)" : "Submit"}
-            </button>
-        </form>
-        )}
-        <p id="go-home">Want to go home page? <Link to="/">Home</Link></p>
-        </main>
-
-        {createdPlan && (
-            <CompanionPlanDialog firstType="nutrition" firstPlanId={createdPlan.id} firstAnswers={createdPlan.answers} />
-        )}
-        </>
+            {createdPlan && (
+                <CompanionPlanDialog firstType="nutrition" firstPlanId={createdPlan.id} firstAnswers={createdPlan.answers} />
+            )}
+        </div>
     );
 }
 

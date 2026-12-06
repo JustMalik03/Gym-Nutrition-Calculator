@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useEffect, useState } from "react";
 import { postRequest } from "../../utils/service.js";
 import { Alert, CircularProgress } from "@mui/material";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import Header from "../components/components.jsx";
 
 const VerifyEmail = () => {
@@ -14,7 +15,7 @@ const VerifyEmail = () => {
 
   const emailToken = searchParams.get("emailToken");
   console.log(user);
-  console.log("email token", emailToken)
+  console.log("email token", emailToken);
 
   useEffect(() => {
     console.log("Checking email verification status...");
@@ -29,7 +30,10 @@ const VerifyEmail = () => {
 
       setIsLoading(true);
 
-      const res = await postRequest("/api/verify-email", JSON.stringify({ emailToken }));
+      const res = await postRequest(
+        "/api/verify-email",
+        JSON.stringify({ emailToken }),
+      );
       setIsLoading(false);
 
       if (res.error) {
@@ -43,7 +47,6 @@ const VerifyEmail = () => {
     verify();
   }, [emailToken, user]);
 
-
   return (
     <div>
       <Header />
@@ -54,18 +57,23 @@ const VerifyEmail = () => {
       ) : (
         <div>
           {user?.isVerified ? (
-            <div>
-              <Alert severity="success">
-                Email successfully verified, redirecting...
-              </Alert>
+            <div className="form-container">
+              <div className="check-container">
+                <IoMdCheckmarkCircleOutline class="check-icon" size="5em" />
+              </div>
+              <div className="success-info">
+                <p>
+                  Your email has been successfully verified. Redirecting...
+                </p>
+              </div>
             </div>
           ) : (
             <div>
-              {error.error ? <Alert severity="error">{error.message}</Alert> : null}
+              {error.error ? (
+                <Alert severity="error">{error.message}</Alert>
+              ) : null}
             </div>
           )}
-
-
         </div>
       )}
     </div>

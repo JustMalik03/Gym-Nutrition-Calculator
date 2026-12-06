@@ -1,23 +1,24 @@
 import createMailTransporter from "./createMailTransporter.js";
 
-const sendVerificationEmail = (user) => {
-    const transporter = createMailTransporter();
+const sendVerificationEmail = async (user) => {
+  const transporter = createMailTransporter();
 
-    const mailOptions = {
-        from: '"Gym Nutrition Calculator" <gymnutrition01@gmail.com>',
-        to: user.email,
-        subject: "[Gym Nutrition Calculator] Email Verification Link",
-        html: `<p>Hello ${user.username}, verify your email by clicking this link...</p>
-        <a href='${process.env.CLIENT_URL}/verify-email?emailToken=${user.emailToken}'>Verify Your Email</a>`
-    };
+  const clientURL = process.env.CLIENT_URL || "http://localhost:5173";
 
-    transporter.sendMail(mailOptions, (err, info) => {
-        if(err){
-            console.log(err);
-        } else {
-            console.log("Verification Email Sent!", info.response)
-        }
-    })
-}
+  const mailOptions = {
+    from: '"Gym Nutrition Calculator" <gymnutrition01@gmail.com>',
+    to: user.email,
+    subject: "[Gym Nutrition Calculator] Email Verification Link",
+    html: `<p>Hello ${user.username}, verify your email by clicking this link...</p>
+        <a href='${clientURL}/verify-email?emailToken=${user.emailToken}'>Verify Your Email</a>`,
+  };
+
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    console.log("Verification email sent:", info.response);
+  } catch (error) {
+    console.error("SMTP Error:", error);
+  }
+};
 
 export default sendVerificationEmail;

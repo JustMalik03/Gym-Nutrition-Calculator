@@ -102,7 +102,7 @@ function SignupPage() {
           <input
             type="text"
             name="username"
-            placeholder="Username"
+            placeholder="Username*"
             className="input"
             {...register("username", {
               required: "Username is required",
@@ -130,7 +130,7 @@ function SignupPage() {
           <input
             type="email"
             name="email"
-            placeholder="Email"
+            placeholder="Email*"
             className="input"
             {...register("email", {
               required: "Email is required",
@@ -150,7 +150,7 @@ function SignupPage() {
           <input
             type="password"
             name="password"
-            placeholder="Password"
+            placeholder="Password*"
             className="input"
             {...register("password", {
               required: "Password is required",
@@ -171,7 +171,7 @@ function SignupPage() {
           <input
             type="password"
             name="confirmPassword"
-            placeholder="Confirm Password"
+            placeholder="Confirm Password*"
             className="input"
             {...register("confirmPassword", {
               required: "Confirm Password is required",

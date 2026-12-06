@@ -83,11 +83,26 @@
   align-items: center;
 }
 
-#login-btn,
+.account-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+}
+
+#login-link {
+  text-decoration: none;
+  color: var(--dark-slate-grey);
+  font-size: 1.09rem;
+  &:hover {
+    color: var(--electric-aqua);
+  }
+}
+
 #signup-btn {
   height: 3.5em;
   width: fit-content;
-  border: 2px solid black;
+  border: none;
   padding: 0.68em;
   font-size: 1rem;
   font-weight: bold;
@@ -95,13 +110,13 @@
   border-color: oklch(from var(--malachite) calc(l * 0.45) c calc(h * 0.95));
   color: oklch(from var(--malachite) calc(l * 0.36) c calc(h * 0.95));
   transition: 0.2s all ease;
-}
-
-#login-btn:hover,
-#signup-btn:hover {
-  cursor: pointer;
-  background-color: oklch(from var(--malachite) calc(l * 1.2) c calc(h * 0.95));
-  border-color: oklch(from var(--malachite) calc(l * 0.78) c calc(h * 0.95));
-  color: oklch(from var(--malachite) calc(l * 0.62) c calc(h * 0.95));
-  transform: scale(1.03);
+  &:hover {
+    cursor: pointer;
+    background-color: oklch(
+      from var(--malachite) calc(l * 1.12) c calc(h * 0.95)
+    );
+    border-color: oklch(from var(--malachite) calc(l * 0.78) c calc(h * 0.95));
+    color: oklch(from var(--malachite) calc(l * 0.62) c calc(h * 0.95));
+    transform: scale(1.03);
+  }
 }
