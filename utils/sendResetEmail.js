@@ -3,7 +3,9 @@ import createMailTransporter from "./createMailTransporter.js";
 const sendResetEmail = (user, token) => {
   const transporter = createMailTransporter();
 
-  const resetURL = `${process.env.CLIENT_URL}/passwords/resetpassword?id=${user._id}&token=${token}`;
+  const clientURL = process.env.CLIENT_URL || "http://localhost:5173";
+
+  const resetURL = `${clientURL}/passwords/resetpassword?id=${user._id}&token=${token}`;
 
   const mailOptions = {
     from: '"Gym Nutrition Calculator" <gymnutrition01@gmail.com>',

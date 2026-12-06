@@ -24,14 +24,14 @@
     color: green;
 }
 
-#check-container {
+.check-container {
     display: flex;
     justify-content: center;
     align-items: center;
     margin-bottom: 1.79rem;
 }
 
-#success-info p {
+.success-info p {
     text-align: center;
 }
 
