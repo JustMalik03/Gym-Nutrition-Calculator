@@ -296,7 +296,7 @@ const sendEmail = async (req, res) => {
 
     if (!user) return res.status(300).json({ message: "User does not exist" });
 
-    sendVerificationEmail(user);
+    await sendVerificationEmail(user);
 
     res.status(200).json({ message: "Verification email has been sent successfully" });
   } catch (error) {

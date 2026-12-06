@@ -14,7 +14,6 @@ function ResetPassword() {
 
   const [success, setSuccess] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const id = searchParams.get("id");
   const token = searchParams.get("token");

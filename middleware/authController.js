@@ -21,7 +21,7 @@ const requestReset = async (req, res) => {
       { expiresIn: "1h" },
     );
 
-    sendResetEmail(user, token);
+    await sendResetEmail(user, token);
 
     res.status(200).json({ message: "Reset link sent successfully" });
   } catch (error) {
