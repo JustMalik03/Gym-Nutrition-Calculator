@@ -50,7 +50,10 @@ const registerUser = async (req, res) => {
         username: registerUser.username,
         email: registerUser.email,
         isVerified: registerUser.isVerified,
-        avatarURL: "/images/default-avatar-icon-of-social-media-user-vector.jpg"
+        avatarURL: registerUser.avatarURL,
+        createdAt: registerUser.createdAt,
+        userId: registerUser.id,
+        bio: registerUser.bio,
       },
       message: "User has successfully registered",
     });
