@@ -29,7 +29,7 @@ function BlogPost() {
             }
         };
 
-        loadPost();
+        void loadPost();
     }, [id, authFetch]);
 
     // delete this post, then go back to the list
@@ -70,6 +70,16 @@ function BlogPost() {
                             {post.updatedAt !== post.createdAt && " · edited"}
                         </p>
 
+                        {/* Display the post's tags */}
+                        {post.tags?.length > 0 && (
+                            <div className="blog-tags">
+                                {post.tags.map((tag) => (
+                                    <span key={tag} className="blog-tag">
+                                        #{tag}
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                         {/* shown as plain text - the CSS keeps the line breaks the author typed */}
                         <p className="blog-body">{post.body}</p>
 
@@ -77,7 +87,9 @@ function BlogPost() {
                         {post.isMine && (
                             <div className="blog-actions">
                                 <Link to={`/blogs/${post._id}/edit`} className="blog-button">Edit</Link>
-                                <button className="blog-delete" onClick={deletePost}>Delete</button>
+                                <button className="blog-delete" onClick={() => void deletePost()}>
+                                    Delete
+                                </button>
                             </div>
                         )}
                     </article>

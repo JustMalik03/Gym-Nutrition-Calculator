@@ -158,3 +158,240 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+
+/* ---- Community search and filtering ---- */
+
+.blog-page .blog-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+/* Search bar */
+.blog-page .blog-search-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.blog-page .blog-search-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    color: #214f4b;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.blog-page .blog-search-input:focus {
+    outline: 2px solid #214f4b;
+    outline-offset: 1px;
+}
+
+/* Search button */
+.blog-page .blog-search-button {
+    width: auto;
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #214f4b;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-page .blog-search-button:hover {
+    background-color: #173b38;
+}
+
+/* Tag filtering */
+.blog-page .blog-filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.blog-page .blog-tag-filter {
+    flex: 1;
+    min-width: 0;
+    max-width: 250px;
+    padding: 0.65rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    color: #214f4b;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* Clear filters button */
+.blog-page .blog-clear-button {
+    width: auto;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #214f4b;
+    border-radius: 5px;
+    background-color: transparent;
+    color: #214f4b;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.blog-page .blog-clear-button:hover {
+    background-color: #214f4b;
+    color: white;
+}
+
+/* Number of matching posts */
+.blog-page .blog-result-count {
+    margin: 0.75rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* ---- Blog post tags ---- */
+
+.blog-page .blog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+}
+
+.blog-page .blog-tag {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid #c5e6d1;
+    border-radius: 20px;
+    background-color: #e4f5eb;
+    color: #216b42;
+    font-size: 0.8rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* Only clickable tags receive hover styling */
+.blog-page button.blog-tag {
+    cursor: pointer;
+}
+
+.blog-page button.blog-tag:hover {
+    background-color: #c5e6d1;
+    border-color: #216b42;
+}
+
+/* ---- Pagination ---- */
+
+.blog-page .blog-pagination {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.blog-page .blog-load-more {
+    width: auto;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #214f4b;
+    border-radius: 5px;
+    background-color: #214f4b;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-page .blog-load-more:hover:not(:disabled) {
+    background-color: #173b38;
+}
+
+.blog-page .blog-load-more:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---- Email verification notice ---- */
+
+.blog-page .blog-verification-notice {
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border: 1px solid #e8d49a;
+    border-radius: 5px;
+    background-color: #fff8e5;
+    color: #806000;
+    font-size: 0.9rem;
+}
+
+/* ---- Blog editor tags ---- */
+
+.blog-form .blog-tags-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.blog-page .blog-field-help {
+    margin: 0.25rem 0;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Prevent long text from overflowing the cards */
+.blog-page .blog-card {
+    overflow-wrap: anywhere;
+}
+
+/* ---- Keyboard accessibility ---- */
+
+.blog-page button:focus-visible,
+.blog-page select:focus-visible,
+.blog-page a:focus-visible {
+    outline: 2px solid #214f4b;
+    outline-offset: 3px;
+}
+
+/* ---- Mobile layout ---- */
+
+@media (max-width: 600px) {
+    .blog-page .blog-search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .blog-page .blog-search-button {
+        width: 100%;
+    }
+
+    .blog-page .blog-tag-filter {
+        max-width: none;
+    }
+
+    .blog-page .blog-card {
+        padding: 0.85rem;
+    }
+
+    .blog-page .blog-load-more {
+        width: 100%;
+    }
+
+    .blog-page .blog-actions {
+        flex-wrap: wrap;
+    }
+}
