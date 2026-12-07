@@ -60,7 +60,7 @@ function SignupPage() {
     setOpen(true);
   };
 
-   const API_URL = import.meta.env.VITE_API_URL;
+  const API_URL = import.meta.env.VITE_API_URL;
 
   const handleClose = (e, reason) => {
     if (reason === "clickaway") return;
@@ -94,6 +94,9 @@ function SignupPage() {
 
   return (
     <>
+      <div class="bg" aria-hidden></div>
+      <div class="bg bg2" aria-hidden></div>
+      <div class="bg bg3" aria-hidden></div>
       <Header />
       <form onSubmit={handleSubmit(onSubmit)} className="form-container">
         <h1>Sign Up</h1>
@@ -108,7 +111,7 @@ function SignupPage() {
               required: "Username is required",
               pattern: {
                 value: /^[a-zA-Z0-9]+$/,
-                message: "Only letters and numbers are allowed"
+                message: "Only letters and numbers are allowed",
               },
               minLength: {
                 value: 4,
@@ -186,24 +189,24 @@ function SignupPage() {
             </span>
           )}
           <div className="checklist-container">
-          <ul className="checklist">
-            <li className={validLength ? "valid" : ""}>
-              Password is at least 8 characters long
-            </li>
+            <ul className="checklist">
+              <li className={validLength ? "valid" : ""}>
+                Password is at least 8 characters long
+              </li>
 
-            <li className={hasLowercase ? "valid" : ""}>
-              Password contains a lowercase character
-            </li>
-            <li className={hasUppercase ? "valid" : ""}>
-              Password contains a uppercase character
-            </li>
-            <li className={hasDigit ? "valid" : ""}>
-              Password contains a number
-            </li>
-            <li className={hasSymbol ? "valid" : ""}>
-              Password contains a symbol
-            </li>
-          </ul>
+              <li className={hasLowercase ? "valid" : ""}>
+                Password contains a lowercase character
+              </li>
+              <li className={hasUppercase ? "valid" : ""}>
+                Password contains a uppercase character
+              </li>
+              <li className={hasDigit ? "valid" : ""}>
+                Password contains a number
+              </li>
+              <li className={hasSymbol ? "valid" : ""}>
+                Password contains a symbol
+              </li>
+            </ul>
           </div>
         </div>
 

@@ -5,7 +5,7 @@ function NutritionPlanFields({ register, errors }) {
         <>
             <div className="weightInputs">
                 <label htmlFor="currentWeight">Current weight:</label>
-                <input id="currentWeight" type="number" {...register("currentWeight", {
+                <input id="currentWeight" type="number" className="input" {...register("currentWeight", {
                     required: "Current weight is required",
                     valueAsNumber: true,
                     min: { value: 80, message: "Weight must be a realistic number" },
@@ -13,7 +13,7 @@ function NutritionPlanFields({ register, errors }) {
                 {errors.currentWeight && <span className="error-message">{errors.currentWeight.message}</span>}
                 
                 <label htmlFor="weightUnit">Select your weight unit:</label>
-                <select id="weightUnit" {...register("weightUnit", { required: "Weight unit is required" })}>
+                <select id="weightUnit" className="input" {...register("weightUnit", { required: "Weight unit is required" })}>
                     <option value="lbs">Pounds (lbs)</option>
                     <option value="kg">Kilograms (kg)</option>
                 </select>
@@ -21,7 +21,7 @@ function NutritionPlanFields({ register, errors }) {
             </div>
             
             <label htmlFor="goal">Body goal</label>
-            <select id="goal" {...register("goal", { required: "Pick a goal" })}>
+            <select id="goal" className="input" {...register("goal", { required: "Pick a goal" })}>
                 <option value="">Select...</option>
                 <option value="lose_fat">Lose fat</option>
                 <option value="maintain">Maintain</option>
@@ -31,7 +31,7 @@ function NutritionPlanFields({ register, errors }) {
             {errors.goal && <span className="error-message">{errors.goal.message}</span>}
 
             <label htmlFor="ingredients">Ingredient availability:</label>
-            <select id="ingredients" {...register("ingredients", { required: "Pick an ingredient availability option" })}>
+            <select id="ingredients" className="input" {...register("ingredients", { required: "Pick an ingredient availability option" })}>
                 <option value="">Select...</option>
                 <option value="none">Little to no access to basic ingredients</option>
                 <option value="sporadic">Sporadic ability to visit supermarkets</option>
@@ -42,7 +42,7 @@ function NutritionPlanFields({ register, errors }) {
 
             <div className="restrictions">
                 <label htmlFor="diet">Dietary restriction:</label>
-                <select id="diet" {...register("diet", {required: "Pick an dietary option"})}>
+                <select id="diet" className="input" {...register("diet", {required: "Pick an dietary option"})}>
                     <option value="">Select...</option>
                     <option value="omnivore">Anything Goes</option>
                     <option value="carnivore">Meats Only</option>
@@ -54,12 +54,12 @@ function NutritionPlanFields({ register, errors }) {
                 {errors.diet && <span className="error-message">{errors.diet.message}</span>}
                 
                 <label htmlFor="allergies">Allergy restriction(s):</label>
-                <input id="allergies" defaultValue="N/A" {...register("allergies")}/>
+                <input id="allergies" defaultValue="N/A" className="input" {...register("allergies")}/>
             </div>
 
             <p>What meals should be excluded from the plan?</p>
             <div className="mealOptions">
-                <label><input type="checkbox" value="breakfast" {...register("nonmeals", {
+                <label><input type="checkbox" value="breakfast" className="input" {...register("nonmeals", {
                     validate: (values = []) => values.length < 3 || "You cannot exclude every meal.",
                 })} />Breakfast</label>
                 <label><input type="checkbox" value="lunch" {...register("nonmeals")} />Lunch</label>

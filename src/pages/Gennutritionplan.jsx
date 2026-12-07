@@ -54,10 +54,10 @@ const onSubmit = async (data) => {
         <div className="page">
             <Header />
             <main className="home-content nutritionplan-page">
-                <container className="topHeaders">
+                <div className="topHeaders">
                     <h1 className="headerNutrition">NUTRITION PLAN CREATOR</h1>
                     <h3 className="headerHome"><Link to="/">Go Back</Link></h3>
-                </container>
+                </div>
                 {!createdPlan && (
                 <form onSubmit={handleSubmit(onSubmit)} className="nutritionplan-form">
                     <NutritionPlanFields register={register} errors={errors} />

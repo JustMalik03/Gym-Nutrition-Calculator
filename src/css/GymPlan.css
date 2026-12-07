@@ -1,113 +1,127 @@
 .gymplan-page {
-    background-color: aliceblue;
-    min-height: 100vh;
+  background-color: aliceblue;
+  min-height: 100vh;
 }
 
 .gymplan-page h1 {
-    color: var(--dark-slate-grey);
+  color: var(--dark-slate-grey);
 }
 
 .gymplan-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    color: #214f4b;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #214f4b;
+  align-items: center;
+  padding: 2em;
+  width: 75vw;
+  margin: 0 auto;
+  margin-top: 64px;
+  background-color: white;
+  border: 1px solid var(--info-text);
+  border-radius: 3%;
+  box-shadow: var(--dark-slate-grey) 0px 5px 15px;
 }
 
 .gymplan-form label,
 .gymplan-form p {
-    font-weight: 600;
-    text-align: left;
-    margin: 0.8rem 0 0;
+  font-weight: 600;
+  text-align: left;
+  margin: 0.8rem 0 0;
 }
 
-.gymplan-form input{
-    width: 20%;
+.gymplan-form label {
+    white-space: nowrap;
+}
+
+
+.gymplan-form input {
+  width: 20%;
 }
 
 .gymplan-form label:has(input[type="checkbox"]) {
-    font-weight: normal;
-    margin: 0;
-    color: var(--dark-slate-grey);
+  font-weight: normal;
+  margin: 0;
+  color: var(--dark-slate-grey);
 }
 
 .gymplan-form input[type="checkbox"] {
-    width: auto;
-    min-height: 0;
-    margin: 0 0.5em 0 0;
-    padding: 0;
+  width: auto;
+  min-height: 0;
+  margin: 0 0.5em 0 0;
+  padding: 0;
 }
 
 .gymplan-form button {
-    margin-top: 1.0rem;
-    padding: 0.5em;
-    font-size: 1.1rem;
-    border: none;
-    border-radius: 5px;
-    background-color: #07e15b;
-    color: var(--dark-slate-grey);
-    cursor: pointer;
+  margin-top: 1rem;
+  padding: 0.5em;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #07e15b;
+  color: var(--dark-slate-grey);
+  cursor: pointer;
 }
 
 .gymplan-form button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.topHeaders{
-    margin-bottom: 60px;
-    align-items: center;
-    align-content: center;
+.topHeaders {
+  margin-bottom: 60px;
+  align-items: center;
+  align-content: center;
 }
 
-.headerGym{
-    margin-top: 10px;
-    margin-bottom: 10px;
-    text-align: center;
+.headerGym {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-align: center;
 }
 
-.headerHome{
-    text-align: center;
+.headerHome {
+  text-align: center;
 }
 
-.weightInputs{
-    margin-top: 50px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.weightInputs {
+  margin-top: 50px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }
 
-.methods{
-    margin-top: 10px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.methods {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }
 
-.times{
-    margin-top: 20px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.times {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: max-content;
+  gap: 20px;
 }
 
-.focus1234{
-    margin-top: 10px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.focus1234 {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }
 
-.focus5678{
-    margin-top: 10px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.focus5678 {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }

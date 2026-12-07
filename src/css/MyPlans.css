@@ -67,6 +67,22 @@
     color: white;
 }
 
+.myplans-delete {
+    margin-top: 0.75rem;
+    margin-left: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+    border: 1px solid #4f2121;
+    border-radius: 5px;
+    background-color: white;
+    color: #7e1f1f;
+    cursor: pointer;
+    &:hover {
+        background-color: #f14949;
+        color: white
+    }
+}
+
 .combined-box {
     margin-top: 2rem;
 }

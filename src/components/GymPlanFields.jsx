@@ -5,7 +5,7 @@ function GymPlanFields({ register, errors }) {
         <>
             <div className="weightInputs">
                 <label htmlFor="currentWeight">Enter your current weight:</label>
-                <input id="currentWeight" type="number" {...register("currentWeight", 
+                <input id="currentWeight" type="number" className="input" {...register("currentWeight", 
                     { required: "Current weight is required",
                     valueAsNumber: true,
                     min: { value: 50, message: "Weight must be a realistic number" },
@@ -13,20 +13,20 @@ function GymPlanFields({ register, errors }) {
                     {errors.currentWeight && <span className="error-message">{errors.currentWeight.message}</span>}
 
                 <label htmlFor="goalWeight">Enter your goal weight: </label>
-                <input id="goalWeight" type="number" {...register("goalWeight",
+                <input id="goalWeight" type="number" className="input" {...register("goalWeight",
                     { required: "Goal weight is required", valueAsNumber: true, min: { value: 50, message: "Weight must be a realistic number" },
                     max: { value: 1000, message: "Weight must be a realistic number" } })} />
                     {errors.goalWeight && <span className="error-message">{errors.goalWeight.message}</span>}
             </div>
             <label htmlFor="weightUnit">Select your weight unit:</label>
-            <select id="weightUnit" {...register("weightUnit", { required: "Weight unit is required" })}>
+            <select id="weightUnit" className="input" {...register("weightUnit", { required: "Weight unit is required" })}>
                 <option value="lbs">Pounds (lbs)</option>
                 <option value="kg">Kilograms (kg)</option>
             </select>
             {errors.weightUnit && <span className="error-message">{errors.weightUnit.message}</span>}
 
             <label htmlFor="goal">Body goal:</label>
-            <select id="goal" {...register("goal", { required: "Pick a goal" })}>
+            <select id="goal" className="input" {...register("goal", { required: "Pick a goal" })}>
                 <option value="">Select...</option>
                 <option value="lose_fat">Lose fat</option>
                 <option value="build_muscle">Build muscle</option>
@@ -38,7 +38,7 @@ function GymPlanFields({ register, errors }) {
 
             <div className="methods">
                 <label htmlFor="experience">Experience level:</label>
-                <select id="experience" {...register("experience", {required: "Pick an experience level"})}>
+                <select id="experience" className="input" {...register("experience", {required: "Pick an experience level"})}>
                     <option value="">Select...</option>
                     <option value="beginner">Beginner (less than 6 months)</option>
                     <option value="intermediate">Intermediate (6 months - 2 years)</option>
@@ -47,7 +47,7 @@ function GymPlanFields({ register, errors }) {
                 {errors.experience && <span className="error-message">{errors.experience.message}</span>}
 
                 <label htmlFor="equipment">Available equipment:</label>
-                <select id="equipment" {...register("equipment", {required: "Pick an equipment option"})}>
+                <select id="equipment" className="input" {...register("equipment", {required: "Pick an equipment option"})}>
                     <option value="">Select...</option>
                     <option value="full_gym">Full gym</option>
                     <option value="home_dumbbells">Home (dumbbells)</option>
@@ -58,7 +58,7 @@ function GymPlanFields({ register, errors }) {
             
             <div className="times">
                 <label htmlFor="daysPerWeek">Days per week:</label>
-                <select id="daysPerWeek" {...register("daysPerWeek", {required: "Pick a number of days per week", valueAsNumber: true})}>
+                <select id="daysPerWeek" className="input" {...register("daysPerWeek", {required: "Pick a number of days per week", valueAsNumber: true})}>
                     <option value="">Select...</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -71,7 +71,7 @@ function GymPlanFields({ register, errors }) {
                 {errors.daysPerWeek && <span className="error-message">{errors.daysPerWeek.message}</span>}
                 
                 <label htmlFor="sessionMinutes">Session length (minutes):</label>
-                <select id="sessionMinutes" {...register("sessionMinutes", {required: "Pick a session length", valueAsNumber: true})}>
+                <select id="sessionMinutes" className="input" {...register("sessionMinutes", {required: "Pick a session length", valueAsNumber: true})}>
                     <option value="">Select...</option>
                     <option value="30">30</option>
                     <option value="45">45</option>

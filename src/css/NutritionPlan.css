@@ -1,97 +1,105 @@
 .nutritionplan-page {
-    background-color: aliceblue;
-    min-height: 100vh;
+  background-color: aliceblue;
+  min-height: 100vh;
 }
 
 .nutritionplan-page h1 {
-    color: var(--dark-slate-grey);
+  color: var(--dark-slate-grey);
 }
 
 .nutritionplan-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    color: #214f4b;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #214f4b;
+  align-items: center;
+  padding: 2em;
+  width: 75vw;
+  margin: 0 auto;
+  margin-top: 64px;
+  background-color: white;
+  border: 1px solid var(--info-text);
+  border-radius: 3%;
+  box-shadow: var(--dark-slate-grey) 0px 5px 15px;
 }
 
 .nutritionplan-form label,
 .nutritionplan-form p {
-    font-weight: 600;
-    text-align: left;
-    margin: 0.8rem 0 0;
+  font-weight: 600;
+  text-align: left;
+  margin: 0.8rem 0 0;
 }
 
-.nutritionplan-form input{
-    width: 20%;
+.nutritionplan-form label {
+    white-space: nowrap;
 }
 
 .nutritionplan-form label:has(input[type="checkbox"]) {
-    font-weight: normal;
-    margin: 0;
-    color: var(--dark-slate-grey);
+  font-weight: normal;
+  margin: 0;
+  color: var(--dark-slate-grey);
 }
 
 .nutritionplan-form input[type="checkbox"] {
-    width: auto;
-    min-height: 0;
-    margin: 0 0.5em 0 0;
-    padding: 0;
+  width: auto;
+  min-height: 0;
+  margin: 0 0.5em 0 0;
+  padding: 0;
 }
 
 .nutritionplan-form button {
-    margin-top: 1.0rem;
-    padding: 0.5em;
-    font-size: 1.1rem;
-    border: none;
-    border-radius: 5px;
-    background-color: #07e15b;
-    color: var(--dark-slate-grey);
-    cursor: pointer;
+  margin-top: 1rem;
+  padding: 0.5em;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #07e15b;
+  color: var(--dark-slate-grey);
+  cursor: pointer;
 }
 
 .nutritionplan-form button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.topHeaders{
-    margin-bottom: 60px;
-    align-items: center;
-    align-content: center;
+.topHeaders {
+  margin-bottom: 60px;
+  align-items: center;
+  align-content: center;
 }
 
-.headerNutrition{
-    margin-top: 10px;
-    margin-bottom: 10px;
-    text-align: center;
+.headerNutrition {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-align: center;
 }
 
-.headerHome{
-    text-align: center;
+.headerHome {
+  text-align: center;
 }
 
-.weightInputs{
-    margin-top: 50px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.weightInputs {
+  margin-top: 50px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }
 
-.restrictions{
-    margin-top: 10px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.restrictions {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }
 
-.mealOptions{
-    margin-top: 10px;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 20px;
+.mealOptions {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
 }

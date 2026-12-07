@@ -53,10 +53,10 @@ const onSubmit = async (data) => {
         <div className="page">
             <Header />
             <main className="home-content gymplan-page">
-                <container className="topHeaders">
+                <div className="topHeaders">
                     <h1 className="headerGym">GYM PLAN CREATOR</h1>
                     <h3 className="headerHome"><Link to="/">Go Back</Link></h3>
-                </container>
+                </div>
                 {/* hidden once the popup opens, so the page and the popup don't both have inputs with the same ids */}
                 {!createdPlan && (
                 <form onSubmit={handleSubmit(onSubmit)} className="gymplan-form">

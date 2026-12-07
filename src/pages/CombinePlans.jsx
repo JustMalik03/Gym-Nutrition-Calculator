@@ -91,9 +91,9 @@ function CombinePlans() {
                 )}
 
                 {!loading && hasBothKinds && (
-                    <form onSubmit={handleSubmit(onSubmit)} className="combine-form">
+                    <form onSubmit={handleSubmit(onSubmit)} className="combine-form form-container">
                         <label htmlFor="gymPlanId">Gym plan</label>
-                        <select id="gymPlanId" {...register("gymPlanId", { required: "Pick a gym plan" })}>
+                        <select id="gymPlanId" className="input" {...register("gymPlanId", { required: "Pick a gym plan" })}>
                             <option value="">Select...</option>
                             {gymPlans.map((gymPlan) => (
                                 <option key={gymPlan._id} value={gymPlan._id}>
@@ -105,7 +105,7 @@ function CombinePlans() {
                         {errors.gymPlanId && <span className="error-message">{errors.gymPlanId.message}</span>}
 
                         <label htmlFor="nutritionPlanId">Nutrition plan</label>
-                        <select id="nutritionPlanId" {...register("nutritionPlanId", { required: "Pick a nutrition plan" })}>
+                        <select id="nutritionPlanId" className="input" {...register("nutritionPlanId", { required: "Pick a nutrition plan" })}>
                             <option value="">Select...</option>
                             {nutritionPlans.map((nutritionPlan) => (
                                 <option key={nutritionPlan._id} value={nutritionPlan._id}>

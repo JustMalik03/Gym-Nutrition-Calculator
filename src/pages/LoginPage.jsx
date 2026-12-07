@@ -57,6 +57,9 @@ function LoginPage() {
 
   return (
     <>
+      <div className="bg" aria-hidden></div>
+      <div className="bg bg2" aria-hidden></div>
+      <div className="bg bg3" aria-hidden></div>
       <Header />
       <form onSubmit={handleSubmit(onSubmit)} className="form-container">
         <h1>Login</h1>
