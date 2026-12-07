@@ -108,7 +108,7 @@ function CompanionPlanDialog({ firstType, firstPlanId, firstAnswers }) {
     };
 
     return (
-        <Dialog open={true} onClose={handleClose} fullWidth maxWidth="sm">
+        <Dialog open={true} onClose={handleClose} fullWidth maxWidth="md">
             {step === "ask" ? (
                 <>
                     <DialogTitle>Build a {companionType} plan to go with this plan?</DialogTitle>
