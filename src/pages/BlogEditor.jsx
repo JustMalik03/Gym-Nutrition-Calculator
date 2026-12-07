@@ -102,14 +102,14 @@ function BlogEditor() {
                 {!loading && !loadError && (
                     <form onSubmit={handleSubmit(onSubmit)} className="blog-form">
                         <label htmlFor="title">Title</label>
-                        <input id="title" type="text" {...register("title", {
+                        <input id="title" className="input" type="text" {...register("title", {
                             required: "Give your post a title",
                             maxLength: { value: 120, message: "Titles can be at most 120 characters" },
                         })} />
                         {errors.title && <span className="error-message">{errors.title.message}</span>}
 
                         <label htmlFor="body">Your post</label>
-                        <textarea id="body" {...register("body", {
+                        <textarea id="body" className="input" {...register("body", {
                             required: "Write something before posting",
                             maxLength: { value: 5000, message: "Posts can be at most 5000 characters" },
                         })} />

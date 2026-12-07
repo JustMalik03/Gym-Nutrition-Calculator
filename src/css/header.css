@@ -120,3 +120,24 @@
     transform: scale(1.03);
   }
 }
+
+.header-navigation {
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+  justify-content: space-between;
+  margin-left: 1.78rem;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.link {
+  text-decoration: none;
+  color: var(--dark-slate-grey);
+  font-size: 1.56rem;
+  &:hover {
+    color: var(--electric-aqua);
+    text-decoration: underline;
+  }
+  transition: 0.3s all ease;
+}

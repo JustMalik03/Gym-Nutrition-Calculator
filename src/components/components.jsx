@@ -19,6 +19,10 @@ function Header() {
           FitBalancer
         </a>
       </h1>
+      <div className="header-navigation">
+        <Link to="/" className="link">Home</Link>
+         <Link to="/blogs" className="link">Community</Link>
+      </div>
       <nav className="home-nav">
         {user ? (
           <>
